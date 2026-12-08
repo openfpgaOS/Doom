@@ -1,49 +1,41 @@
 # Doom 1.2.5 for Analogue Pocket
 
-2026-12-06. Pocket only; the MiSTer package stays at 1.2.0.
+2026-12-08. Pocket only; the MiSTer package stays at 1.2.0.
 
 ## Changes
 
-- The os25 core now runs its CPU and memory at 95 MHz instead of 100 MHz,
-  and meets timing. The design is the same as in 1.2.4 (openfpgaOS 9413095);
-  only the clock changes. 1.2.4's 100 MHz core missed setup timing by
-  0.381 ns. Some Pockets have less timing margin than others, and on those
-  the overclocked core can corrupt memory and crash a few seconds into play
-  with a red "CPU trap" screen (openfpgaOS/Doom#16).
-- Frame rate can be up to 5% lower. Game speed, timers and music tempo follow
-  the clock the core reports, so they are unchanged.
+- New os25 core and kernel from openfpgaOS core 0.9.6 (SDK 0.9.9). The core runs the
+  CPU, GPU and memory at 95 MHz instead of 100 MHz, where it meets timing.
+  Some Pockets have less timing margin than others, and on those the
+  overclocked 100 MHz core could corrupt memory and crash with a red "CPU
+  trap" screen (openfpgaOS/Doom#16). Game speed, timers and music follow the
+  clock the core reports; frame rate can be up to 5% lower.
+- The first two columns of every line are no longer black, and the last two
+  columns are no longer cut off.
+- The kernel keeps saves and background file reads from using the save memory
+  at the same time, and lets the GPU finish before resetting it.
 
-The executable and `os.bin` are unchanged from 1.2.4. The core carries the
-same boot ROM as 1.2.4, the one `os.bin` was linked with; rebuilding the
-1.2.4 core the same way at 100 MHz reproduces it bit for bit.
+The executable is unchanged from 1.2.4. The new `os.bin` belongs to these cores:
+its boot code is baked into them.
 
 ## Timing
 
-Seed 32, the best of seeds 13-36 at 95 MHz, passes every timing check at
-every corner: worst setup slack +0.146 ns, worst hold slack +0.061 ns. No
-seed of 13-36 closes at 96 MHz; the best there is -0.032 ns.
-
-The PLL runs a 950 MHz fractional VCO for an exact 95.0 MHz, with the SDRAM
-chip clock at 216 degrees as at 100 MHz. SDRAM refresh is rescaled to 700
-cycles (7.37 us).
+os25 closes timing at 95 MHz: seed 9, setup slack +0.065 ns, worst hold +0.061 ns.
 
 ## Verification
 
-Timing is verified by static analysis only. This package has not yet been
-played on a Pocket. Before a wider release it should be played on a known
-good Pocket and on one that crashes with 1.2.4.
+Static timing analysis and simulation only. This package has not yet been
+played on a Pocket. If it is less stable than 1.2.4 on your Pocket,
+reinstall 1.2.4 and report it.
 
 ## Install
 
-Extract the ZIP at the SD-card root and merge its folders. Put your WADs in
-`Assets/doom/common/`. Install the whole ZIP: `doom.elf`, `os25.rbf_r` and
-`os.bin` belong together. While Doom boots, the console shows
-`Clock.............  95 MHz`.
+Extract the ZIP at the SD-card root and merge its folders. Put your WADs in `Assets/doom/common/`. Install the
+whole ZIP: `doom.elf`, `os25.rbf_r` and `os.bin` belong together.
 
-## Executable and runtime identity
+## Runtime identity
 
 | Artifact | SHA-256 |
 | --- | --- |
-| doom.elf | `8c45b965e014483db8157f72546737289b1e19275b0b8d9d648ba240e25cafc7` |
-| os25.rbf_r | `ef4d0ca950ce7c7ff1c4d0710bf6fce9eb9a334a9b1fa516fb24f9f70fe4a2b6` |
-| os.bin | `103c8c0ac122c8b9a21b1c4f6da3075ed3ec0f1fb20ee30948e0bce65a5d8b57` |
+| os25.rbf_r | `880bcb64b88e99123be07565e0cda9a1bec8c8ccb66e0658770591a92a393c80` |
+| os.bin | `56ba596b877cc28a249e41cacb3f5ee01a637217ea8a0c6e1fc3394916c94dd7` |
