@@ -1,0 +1,36 @@
+                      Chocolate Doom (openfpgaOS)
+Z_Init: Init zone memory allocation daemon. 
+zone memory: 0x55f23e0dd190, 2800000 allocated for zone (canaries 0x55f23e0dd150 / 0x55f2408dd190)
+zone memory: 0x55f23e0dd190, 2800000 allocated
+Using /home/alberto/.chocolate-doom/ for configuration and saves
+V_Init: allocate screens.
+M_LoadDefaults: Load system defaults.
+	default file: doom.cfg
+config file: doom.cfg
+        extra configuration file: extra.cfg
+W_Init: Init WADfiles.
+ adding /home/alberto/Repos/MiSTerVHD/work/doom/common/doomu.wad
+===========================================================================
+                           The Ultimate DOOM
+===========================================================================
+ Chocolate Doom is free software, covered by the GNU General Public
+ License.  There is NO warranty; not even for MERCHANTABILITY or FITNESS
+ FOR A PARTICULAR PURPOSE. You are welcome to change and distribute
+ copies under certain conditions. See the source for more information.
+===========================================================================
+I_Init: Setting up machine state.
+NET_Init: Init network subsystem.
+M_Init: Init miscellaneous info.
+[sv] trace build armed
+R_Init: Init DOOM refresh daemon - ..........................
+P_Init: Init Playloop state.
+S_Init: Setting up sound.
+D_CheckNetGame: Checking network game status.
+NOTE: Turning resolution is reduced; this is probably because there is a client recording a Vanilla demo.
+startskill 3  deathmatch: 0  startmap: 1  startepisode: 1
+player 1 of 1 (1 nodes)
+Emulating the behavior of the 'Ultimate Doom' executable.
+HU_Init: Setting up heads up display.
+ST_Init: Init status bar.
+ couldn't open DOOMMUS.WAD
+PASS startup: graphics, level textures, recording header, first tic; gameplay flags preserved

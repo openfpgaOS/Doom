@@ -1,0 +1,16 @@
+{
+  "save_slot_0_sha256": "769cbbadda215234032e6362899dd9bfd51ae21c24a785571728c3dd6e96ea40",
+  "save_preserved": true,
+  "launchers": [
+    "Doom - GPU test",
+    "SIGIL - GPU test",
+    "SIGIL II - GPU test"
+  ],
+  "host": "192.168.1.245",
+  "elf_sha256": "f838d8e4c2ccf2d7b993312214d675fa1a5f60e333b6ca59b6a4dd1ca9937802",
+  "core_sha256": "090734818ed4a57ba6dd5eeda8c40eea4b2022ab04eb243476fe0e02d0f9772d",
+  "normal_build": true,
+  "core_changed": false,
+  "reference_launch_args": "-iwad DOOM.WAD -loadgame 0 -noautoload -dehlump -config Doom.cfg -extraconfig Doom.cfg -saveprefix Doom",
+  "normal_reference_visually_verified": true
+}

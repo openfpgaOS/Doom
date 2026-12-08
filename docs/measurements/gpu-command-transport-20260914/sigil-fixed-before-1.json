@@ -1,0 +1,57 @@
+{
+  "frames": 1629,
+  "presentations": 1629,
+  "duration_s": 29.986846,
+  "average_fps": 54.29047122861804,
+  "minimum_one_second_fps": {
+    "start_us": 3471,
+    "fps": 49,
+    "start_row": 1,
+    "heading": 270.0
+  },
+  "worst_frame": {
+    "ms": 31.672,
+    "fps": 31.573629704470825,
+    "end_row": 1395,
+    "heading": 113.87874126434326
+  },
+  "viewport": [
+    320,
+    168
+  ],
+  "episode_map": [
+    3,
+    1
+  ],
+  "cpu_hz": 100000000,
+  "min_health": 100,
+  "position_fixed": [
+    4282384384,
+    11010048
+  ],
+  "angle_bins": 32,
+  "frame_intervals_over_25ms": 216,
+  "midi_envelope_overruns": 0,
+  "timing_basis": "Completed-frame observation timestamps; not external display measurement",
+  "gpu_status_values": [
+    129,
+    130,
+    131
+  ],
+  "midi_pump_calls": 29987,
+  "midi_pump_us": 2972193,
+  "mean_cpu_work_us": 15511.947206875384,
+  "mean_prepare_us": 15407.745856353591,
+  "run": "sigil-fixed-before-1",
+  "metadata": {
+    "start": 1789431683.0683722,
+    "variant": "mister-before",
+    "scene": "sigil",
+    "description": "Stationary start rotation; no monsters in SIGIL; music enabled",
+    "sha256": "19528fd71c870b841e95ea7f3bfb39adef37802d6c77320093b25ec413657b71",
+    "core_sha256": "090734818ed4a57ba6dd5eeda8c40eea4b2022ab04eb243476fe0e02d0f9772d",
+    "frames": 1629,
+    "format_version": 4,
+    "end": 1789431759.7734015
+  }
+}

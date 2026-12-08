@@ -1,0 +1,12 @@
+{
+  "mister": {
+    "path": "/home/alberto/Repos/Doom/build/optimization-20260914/mister/doom.elf",
+    "sha256": "f838d8e4c2ccf2d7b993312214d675fa1a5f60e333b6ca59b6a4dd1ca9937802",
+    "bytes": 1291852
+  },
+  "pocket": {
+    "path": "/home/alberto/Repos/Doom/build/optimization-20260914/pocket/doom.elf",
+    "sha256": "cbb74819a27daffd18b9a67b1e8b73f2e87bbe8a1304231833d7a3d3028e799d",
+    "bytes": 1291852
+  }
+}

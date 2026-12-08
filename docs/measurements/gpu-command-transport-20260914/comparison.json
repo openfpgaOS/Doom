@@ -1,0 +1,44 @@
+{
+  "SIGIL": {
+    "before": {
+      "runs": 1,
+      "mean_completed_fps": 54.29047122861804,
+      "minimum_one_second_range": [
+        49,
+        49
+      ],
+      "midi_envelope_overruns": 0
+    },
+    "after": {
+      "runs": 1,
+      "mean_completed_fps": 55.41889784416486,
+      "minimum_one_second_range": [
+        51,
+        51
+      ],
+      "midi_envelope_overruns": 0
+    },
+    "fps_gain_percent": 2.0784984731390566
+  },
+  "SIGIL II": {
+    "before": {
+      "runs": 2,
+      "mean_completed_fps": 39.8816999660054,
+      "minimum_one_second_range": [
+        34,
+        35
+      ],
+      "midi_envelope_overruns": 0
+    },
+    "after": {
+      "runs": 2,
+      "mean_completed_fps": 42.798172601764705,
+      "minimum_one_second_range": [
+        37,
+        37
+      ],
+      "midi_envelope_overruns": 0
+    },
+    "fps_gain_percent": 7.3128092289076685
+  }
+}

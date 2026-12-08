@@ -1,0 +1,83 @@
+{
+  "iwad_sha256": "6fdf361847b46228cfebd9f3af09cd844282ac75f3edbb61ca4cb27103ce2e7f",
+  "merged_wads": [
+    {
+      "name": "SIGIL_COMPAT_V1_23.wad",
+      "sha256": "a79416b5e1a64b2946c09dcc5704f5d1448728b1afa2d761ccc067cd9ecce2b5"
+    }
+  ],
+  "scope": "Host CPU renderer with display waits, SDL presentation and audio excluded; not FPGA FPS",
+  "demos": {
+    "demo1": {
+      "matching_gameplay_tics": 1766,
+      "medians": {
+        "before": {
+          "frames": 1806,
+          "views": 1766,
+          "render_ns": 162609731,
+          "tic_ns": 13227458,
+          "sound_ns": 44334,
+          "render_p99_ns": 179678,
+          "bsp_ns": 94713767,
+          "planes_ns": 39312936,
+          "masked_ns": 26120357,
+          "lazy_texture_updates": 0,
+          "lazy_texture_bytes": 0,
+          "precache_updates": 649,
+          "precache_bytes": 2880267
+        },
+        "after": {
+          "frames": 1806,
+          "views": 1766,
+          "render_ns": 164832139,
+          "tic_ns": 13413702,
+          "sound_ns": 42723,
+          "render_p99_ns": 183905,
+          "bsp_ns": 96037343,
+          "planes_ns": 39867337,
+          "masked_ns": 26434163,
+          "lazy_texture_updates": 0,
+          "lazy_texture_bytes": 0,
+          "precache_updates": 649,
+          "precache_bytes": 2880267
+        }
+      },
+      "runs": {
+        "before": [
+          {
+            "frames": 1806,
+            "views": 1766,
+            "render_ns": 162609731,
+            "tic_ns": 13227458,
+            "sound_ns": 44334,
+            "render_p99_ns": 179678,
+            "bsp_ns": 94713767,
+            "planes_ns": 39312936,
+            "masked_ns": 26120357,
+            "lazy_texture_updates": 0,
+            "lazy_texture_bytes": 0,
+            "precache_updates": 649,
+            "precache_bytes": 2880267
+          }
+        ],
+        "after": [
+          {
+            "frames": 1806,
+            "views": 1766,
+            "render_ns": 164832139,
+            "tic_ns": 13413702,
+            "sound_ns": 42723,
+            "render_p99_ns": 183905,
+            "bsp_ns": 96037343,
+            "planes_ns": 39867337,
+            "masked_ns": 26434163,
+            "lazy_texture_updates": 0,
+            "lazy_texture_bytes": 0,
+            "precache_updates": 649,
+            "precache_bytes": 2880267
+          }
+        ]
+      }
+    }
+  }
+}

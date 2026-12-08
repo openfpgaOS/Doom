@@ -1,0 +1,23 @@
+{
+  "doom_head": "9b8804cb8614d7af84f0b1f2f165ad1dce72a242",
+  "final": {
+    "src/doom/cdoom/doom/d_main.c": "cef52696746c19d067d692d689f8de106934654912b5df219e372c85d8726a01",
+    "src/doom/cdoom/doom/r_gpu.c": "e3f006f79a567b0cdfea9327100a52ae9c2c3905d755bab826e0c1923a89c203",
+    "src/doom/Makefile": "ce68be7cac1c5478560879e025f36f797af26104a33727446590c7fa5cfc1306",
+    "src/sdk/include/of_gpu.h": "332f7d38cf34bbdd72d6efca569825e496a28bce5b9647dc8e49c2accc947bb3",
+    "tools/check_gpu_init.py": "a957f0051063130203b6b6657ee0bf8568f030d573678718eea01a4806ed8955",
+    "tools/tests/test_gpu_init.c": "c583effdbc61b3b116897d337c67e838637cd0eeb146c5ae75bcdca85ba0ccb7",
+    "tools/check_startup.py": "16fc820cd6e90327d1a05d744006622ebcca38f4670e8654e1080cfe02df5f70",
+    "tools/tests/test_startup.c": "7d1aea5349ef300a338db3ed6f4c0e719ef9e3aaa283229cd9f7e5804e38fb1f"
+  },
+  "baseline": {
+    "src/doom/cdoom/doom/d_main.c": "5200eb34c77a66503ded6ebbd93ecef53cdcafa3c41d02d2c7f58b3827fc9dcf",
+    "src/doom/cdoom/doom/r_gpu.c": "4da5804dc921df3f4261fa00594622234f015ea063387f5db3eb0aa7d33d2d83",
+    "src/doom/Makefile": "ce68be7cac1c5478560879e025f36f797af26104a33727446590c7fa5cfc1306",
+    "src/sdk/include/of_gpu.h": "332f7d38cf34bbdd72d6efca569825e496a28bce5b9647dc8e49c2accc947bb3",
+    "tools/check_gpu_init.py": "a957f0051063130203b6b6657ee0bf8568f030d573678718eea01a4806ed8955",
+    "tools/tests/test_gpu_init.c": "c583effdbc61b3b116897d337c67e838637cd0eeb146c5ae75bcdca85ba0ccb7",
+    "tools/check_startup.py": "16fc820cd6e90327d1a05d744006622ebcca38f4670e8654e1080cfe02df5f70",
+    "tools/tests/test_startup.c": "7d1aea5349ef300a338db3ed6f4c0e719ef9e3aaa283229cd9f7e5804e38fb1f"
+  }
+}
