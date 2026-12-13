@@ -24,4 +24,7 @@ int of_mixer_handle_active(of_mixer_handle_t voice);
 int of_mixer_handle_group(of_mixer_handle_t voice);
 of_mixer_handle_t of_mixer_alloc_for_group_h(int group, const uint8_t *pcm,
                                           int count, int rate, int priority, int volume);
+#define of_mixer_alloc_immutable_for_group_h of_mixer_alloc_for_group_h
+static inline const uint8_t *of_mixer_publish_immutable_pcm(const uint8_t *pcm, uint32_t count)
+{ (void)count; return pcm; }
 #endif

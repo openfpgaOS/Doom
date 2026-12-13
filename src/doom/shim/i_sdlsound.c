@@ -25,6 +25,7 @@
 
 typedef struct {
     int16_t *pcm;
+    const uint8_t *playback_pcm;
     uint32_t sample_count;
     uint32_t sample_rate;
 } sfx_slot_t;
@@ -113,8 +114,8 @@ static boolean load_sfx(sfxinfo_t *sfx)
     byte *pcm8 = data + 8;
     if (samples > 32) { pcm8 += 16; samples -= 32; }
 
-    /* Current openfpgaOS can DMA mixer samples from ordinary SDRAM and
-     * flushes the range before playback. Avoid the legacy mixer allocator:
+    /* Publish the final PCM once. Retain the owning pointer for free().
+     * Avoid the legacy mixer allocator:
      * it has a small compatibility slot table and Doom precaches more SFX
      * lumps than it can hold. */
     int16_t *pcm16 = malloc(samples * sizeof(int16_t));
@@ -149,6 +150,7 @@ static boolean load_sfx(sfxinfo_t *sfx)
     sfx_slot_t *slot = malloc(sizeof(*slot));
     if (!slot) { free(pcm16); return false; }
     slot->pcm          = pcm16;
+    slot->playback_pcm = of_mixer_publish_immutable_pcm((const uint8_t *)pcm16, samples);
     slot->sample_count = samples;
     slot->sample_rate  = rate ? rate : 11025;
     sfx->driver_data   = slot;
@@ -289,14 +291,14 @@ static int I_SDL_StartSound(sfxinfo_t *sfx, int channel, int vol, int sep, int p
     if (pitch != NORM_PITCH && pitch > 0)
         rate = (rate * (uint32_t)pitch) / NORM_PITCH;
 
-    voice = of_mixer_alloc_for_group_h(OF_MIXER_GROUP_SFX,
-                                       (const uint8_t *)slot->pcm,
+    voice = of_mixer_alloc_immutable_for_group_h(OF_MIXER_GROUP_SFX,
+                                       slot->playback_pcm,
                                        slot->sample_count, rate,
                                        SFX_PRIORITY, 200);
     if (voice == OF_MIXER_HANDLE_INVALID && steal_one_sfx_voice())
     {
-        voice = of_mixer_alloc_for_group_h(OF_MIXER_GROUP_SFX,
-                                           (const uint8_t *)slot->pcm,
+        voice = of_mixer_alloc_immutable_for_group_h(OF_MIXER_GROUP_SFX,
+                                           slot->playback_pcm,
                                            slot->sample_count, rate,
                                            SFX_PRIORITY, 200);
     }
