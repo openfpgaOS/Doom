@@ -1,0 +1,5 @@
+[os]
+GAME=Hexen
+INSTANCE=Hexen
+ELF=hexen.elf
+ARGS=$ARGS

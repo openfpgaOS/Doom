@@ -1,0 +1,5 @@
+[os]
+GAME=Heretic
+INSTANCE=Heretic
+ELF=heretic.elf
+ARGS=$ARGS

@@ -75,6 +75,16 @@ static memblock_t *Z_MemblockAt(void *ptr, const char *what)
     return (memblock_t *)ptr;
 }
 
+// Total size of the free and purgable blocks, kept up to date by everything
+// that changes a tag. Z_FreeMemory used to walk all blocks, about 1 ms per
+// call, and the 2D texture builder asks for every texture of a level.
+static int zone_free;
+
+static boolean Z_CountsAsFree(int tag)
+{
+    return tag == PU_FREE || tag >= PU_PURGELEVEL;
+}
+
 void Z_Init(void)
 {
     memblock_t *block;
@@ -96,6 +106,7 @@ void Z_Init(void)
     block->size = mainzone->size - sizeof(memzone_t);
     block->tag  = PU_FREE;
     block->id   = 0;
+    zone_free   = block->size;
 
     printf("zone memory: %p, %x allocated\n", mainzone, mainzone->size);
 }
@@ -189,6 +200,8 @@ void Z_Free(void *ptr)
     if (block->tag != PU_FREE && (uintptr_t)block->user > 0x100)
         *block->user = NULL;
 
+    if (!Z_CountsAsFree(block->tag))
+        zone_free += block->size;
     block->tag  = PU_FREE;
     block->user = NULL;
     block->id   = 0;
@@ -282,6 +295,8 @@ void *Z_Malloc(int size, int tag, void *user)
         base->user       = (void **)user;
         *(void **)user   = result;
     }
+    if (!Z_CountsAsFree(tag))
+        zone_free -= base->size;
     base->tag = tag;
     base->id  = ZONEID;
 
@@ -385,6 +400,10 @@ void Z_ChangeTag2(void *ptr, int tag, const char *file, int line)
     if (tag >= PU_PURGELEVEL && (uintptr_t)block->user < 0x100)
         I_Error("%s:%i: Z_ChangeTag: an owner is required for purgable blocks",
                 file, line);
+    if (Z_CountsAsFree(tag) && !Z_CountsAsFree(block->tag))
+        zone_free += block->size;
+    else if (!Z_CountsAsFree(tag) && Z_CountsAsFree(block->tag))
+        zone_free -= block->size;
     block->tag = tag;
 }
 
@@ -403,17 +422,7 @@ void Z_ChangeUser(void *ptr, void **user)
 
 int Z_FreeMemory(void)
 {
-    memblock_t *block;
-    int         free_mem = 0;
-
-    for (block = mainzone->blocklist.next;
-         block != &mainzone->blocklist;
-         block = block->next)
-    {
-        if (block->tag == PU_FREE || block->tag >= PU_PURGELEVEL)
-            free_mem += block->size;
-    }
-    return free_mem;
+    return zone_free;
 }
 
 unsigned int Z_ZoneSize(void)

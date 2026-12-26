@@ -25,6 +25,14 @@ SDK_DIR   = ../sdk
 ROOT      = $(realpath $(CURDIR)/../..)
 OBJ_DIR   = $(ROOT)/.obj/$(APP)
 BUILD_DIR = $(OBJ_DIR)
+# PGO=1 (default): use the execution profile in pgo/. PGO_TRAIN=1: count every branch and print the counters at the
+# end of a timedemo. See pgo/README.txt.
+PGO       ?= 1
+PGO_TRAIN ?= 0
+ifeq ($(PGO_TRAIN),1)
+OBJ_DIR   := $(ROOT)/.obj/$(APP)-train
+APP_LD    := $(OBJ_DIR)/train.ld
+endif
 DIST      = $(ROOT)/dist/$(APP)
 OUT       = $(ROOT)/build/$(TARGET)/$(APP)
 RUNTIME   = $(ROOT)/runtime
@@ -33,7 +41,7 @@ GAME_ASSETS = $(wildcard *.wad *.dat)
 # ── Sources ────────────────────────────────────────────────────────────
 # cdoom/ and shim/ resolve through the symlinks into ../doom, so objects
 # land under .obj/hexen/ and never collide with the Doom core's objects.
-SHIM_SRCS    = $(wildcard shim/*.c)
+SHIM_SRCS    = $(filter-out $(if $(filter 1,$(PGO_TRAIN)),,shim/pgo_train.c),$(wildcard shim/*.c))
 CDOOM_SRCS   = $(filter-out cdoom/w_file_win32.c cdoom/z_native.c,$(wildcard cdoom/*.c))
 HEXEN_SRCS = $(wildcard hexen/*.c)
 
@@ -71,6 +79,35 @@ CFLAGS += -falign-functions=16 -falign-loops=16
 include $(SDK_DIR)/sdk.mk
 
 -include $(APP_OBJS:.o=.d) $(OF_INIT_OBJ:.o=.d) $(OF_SDL2_OBJ:.o=.d)
+
+# ── Execution profile ────────────────────────────────────────────────
+# GCC mixes the name of the object file into the profile IDs of static functions, so training and use both give
+# the objects the made-up name PGO_KEY + path (-dumpdir); a build does not depend on where the tree lies.
+# -MF keeps the dependency files local. A function that has changed since the training is compiled without its
+# profile, with a warning.
+PGO_DIR := $(CURDIR)/pgo
+PGO_KEY := /hexen-profile/
+PGO_ALL := $(APP_OBJS) $(OF_INIT_OBJ) $(OF_SDL2_OBJ)
+pgo_name = -dumpdir $(PGO_KEY)$(filter-out ./,$(dir $(@:$(OBJ_DIR)/%=%))) -MF $(@:.o=.d)
+ifeq ($(PGO_TRAIN),1)
+$(PGO_ALL): CFLAGS += -fprofile-generate -fprofile-info-section=gcov_info -fprofile-update=single $(pgo_name)
+$(call sdk_app_object,shim/pgo_train.c): CFLAGS += -fno-profile-generate -fno-profile-arcs -fno-profile-values
+LDFLAGS += -Wl,--wrap=I_Error
+# The counting code is too large for the on-chip region: the training build keeps OF_FASTTEXT code in SDRAM.
+$(APP_LD): $(SDK_DIR)/app.ld
+	@mkdir -p $(@D)
+	awk '/[*][(][.]text[*][)]/ {print "*(.app_fasttext* .app_fastrodata*)"} /[*][(][.]data[*][)]/ {print "*(.app_fastdata*)"} 1' $< > $@
+LIBS := -Wl,--start-group -lgcov -lc -lm -lgcc -Wl,--end-group
+else ifeq ($(PGO),1)
+PGO_OBJS := $(foreach o,$(PGO_ALL),$(if $(wildcard $(PGO_DIR)$(PGO_KEY)$(o:$(OBJ_DIR)/%.o=%.gcda)),$(o)))
+ifneq ($(PGO_OBJS),)
+$(PGO_OBJS): CFLAGS += -fprofile-use=$(PGO_DIR) $(pgo_name) -fprofile-correction -Wno-error=coverage-mismatch
+$(PGO_OBJS): $(OBJ_DIR)/%.o: $(PGO_DIR)$(PGO_KEY)%.gcda
+# Files with OF_FASTTEXT functions: no code growth, the on-chip region has 14 KB.
+$(foreach f,r_bsp r_main r_plane r_segs,$(call sdk_app_object,hexen/$(f).c)): CFLAGS += -fno-ipa-cp-clone \
+	-fno-unroll-loops -fno-tracer --param=max-inline-insns-auto=15
+endif
+endif
 
 # ── Build: ELF + release bundle ──────────────────────────────────────
 all: $(OBJ_DIR)/app.elf release

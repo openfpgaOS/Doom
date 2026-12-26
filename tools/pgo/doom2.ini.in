@@ -1,0 +1,5 @@
+[os]
+GAME=Doom
+INSTANCE=Doom2
+ELF=doom.elf
+ARGS=$ARGS
