@@ -257,23 +257,6 @@ static int axis_move_curve(int value)
     return sign * out;
 }
 
-static uint32_t trigger_button_mask(const of_input_state_t *s)
-{
-    uint32_t mask = 0;
-
-    if (s->trigger_l != 0)
-    {
-        mask |= OF_BTN_L2;
-    }
-
-    if (s->trigger_r != 0)
-    {
-        mask |= OF_BTN_R2;
-    }
-
-    return mask;
-}
-
 static uint32_t joystick_button_mask(int button, int pressed)
 {
     if (!pressed || button < 0 || button >= MAX_VIRTUAL_BUTTONS)
@@ -308,6 +291,45 @@ static unsigned stick_dir(int x, int y)
 
     return dir;
 }
+
+#if !defined(OF_HERETIC) && !defined(OF_HEXEN)
+/* This event goes out on every poll, and Doom's menu takes each one as a new
+ * press (Heretic and Hexen limit it with joywait): a short stick push ran several lines and a held trigger picked line
+ * after line.  In a menu, pass a direction on when it changes and then at a
+ * repeat rate, and pass a button on once per press. */
+#define MENU_STICK_DELAY_MS  350
+#define MENU_STICK_REPEAT_MS 120
+
+static void limit_menu_repeat(event_t *ev)
+{
+    static int last_dirs, last_buttons;
+    static uint32_t next_ms;
+    int dirs = ev->data6;
+    int buttons = ev->data1;
+    uint32_t now = of_time_ms();
+
+    if (!menuactive || dirs != last_dirs)
+    {
+        next_ms = now + MENU_STICK_DELAY_MS;
+    }
+    else if (dirs && (int32_t)(now - next_ms) >= 0)
+    {
+        next_ms = now + MENU_STICK_REPEAT_MS;
+    }
+    else if (menuactive)
+    {
+        ev->data6 = 0;
+    }
+
+    if (menuactive)
+    {
+        ev->data1 = buttons & ~last_buttons;
+    }
+
+    last_dirs = dirs;
+    last_buttons = buttons;
+}
+#endif
 
 static void post_joystick_axes(const of_input_state_t *s, uint32_t buttons)
 {
@@ -371,6 +393,9 @@ static void post_joystick_axes(const of_input_state_t *s, uint32_t buttons)
     ev.data5 = 0;
     ev.data6 = stick_dir(lx, ly) << LSTICK_SHIFT
              | stick_dir(rx, ry) << RSTICK_SHIFT;
+#if !defined(OF_HERETIC) && !defined(OF_HEXEN)
+    limit_menu_repeat(&ev);
+#endif
     D_PostEvent(&ev);
 }
 
@@ -739,7 +764,9 @@ void I_PollInput(void)
     of_input_state(0, &s);
     filter_inactive_analog_axes(&s);
 
-    uint32_t curr = s.buttons | trigger_button_mask(&s);
+    /* L2/R2 come from the button bits, which the OS sets at a real pull; the
+     * analog trigger values are nonzero at the lightest touch. */
+    uint32_t curr = s.buttons;
     uint32_t down = curr & ~prev_buttons;
     uint32_t up   = ~curr &  prev_buttons;
 
@@ -860,7 +887,7 @@ void I_PollInput(void)
     of_input_state(0, &s);
     filter_inactive_analog_axes(&s);
 
-    uint32_t curr = s.buttons | trigger_button_mask(&s);
+    uint32_t curr = s.buttons;
     uint32_t down = curr & ~prev_buttons;
     uint32_t up   = ~curr &  prev_buttons;
 
@@ -951,7 +978,7 @@ void I_PollInput(void)
     of_input_state(0, &s);
     filter_inactive_analog_axes(&s);
 
-    uint32_t curr = s.buttons | trigger_button_mask(&s);
+    uint32_t curr = s.buttons;
     uint32_t down  = curr & ~prev_buttons;
     uint32_t up    = ~curr &  prev_buttons;
 

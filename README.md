@@ -26,6 +26,13 @@ Three classic id Tech 1 / Raven shooters packaged as standalone openFPGA cores, 
 3. Drop your IWAD into the core's asset folder on the SD card:
    `Assets/<game>/common/<GAME>.WAD` — e.g. `Assets/hexen/common/HEXEN.WAD`.
 
+### Xbox controller through a ChisLink
+
+With a ChisLink in the link port, one Xbox Wireless Controller
+works as player 1, without the dock. It connects by itself after the start, which
+can take 30 seconds. The first time, hold its pair button until the light blinks
+fast. View is Select and Menu is Start.
+
 ---
 
 ## 🖥️ MiSTer
